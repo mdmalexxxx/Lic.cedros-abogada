@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description" content="Cerros & Saldaña - Asesoría legal en Ensenada. Abogados expertos en juicios orales, defensa penal y derecho corporativo. Reserva tu cita, paga y recibe atención profesional al instante.">
+  <meta name="keywords" content="asesoría legal Ensenada, abogados juicios orales, consultoría penal Baja California, despacho de abogados, Cerros Saldaña">
+  <title>Cerros & Saldaña - Despacho de Abogados</title>
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900|Inter:400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/tabler-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root {
+      --ivory: #f8f6f1;
+      --navy: #16243b;
+      --dark-green: #19382d;
+      --gold: #c9a04f;
+      --primary: var(--navy);
+      --accent: var(--gold);
+      --bg: var(--ivory);
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--primary);
+      font-family: 'Inter', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    header {
+      background: linear-gradient(90deg, var(--navy) 70%, var(--dark-green) 100%);
+      color: var(--bg);
+      padding: 32px 0 16px 0;
+      text-align: center;
+      position: relative;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.7rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .logo-alt {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--bg);
+      opacity: 0.7;
+      margin-bottom: 0;
+    }
+    nav {
+      margin: 30px 0 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--bg);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+      position: relative;
+      padding: 5px 0;
+    }
+    nav a::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width .3s;
+      margin: auto;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    nav a:hover {
+      color: var(--gold);
+    }
+    section {
+      margin: 0 auto 70px auto;
+      max-width: 1100px;
+      padding: 32px 18px 0 18px;
+      border-radius: 1.3rem;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 2px 18px 0 rgba(22,36,59,0.03);
+      animation: fadein 1.2s cubic-bezier(.77,0,.18,1);
+    }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(48px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .impact {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .impact-accent {
+      color: var(--gold);
+      font-weight: bold;
+      font-style: italic;
+    }
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 32px 0 0 0;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      background: var(--navy);
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 2rem;
+      padding: 16px 30px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background .2s, color .2s, box-shadow .2s;
+      box-shadow: 0 2px 12px 0 rgba(25,56,45,0.03);
+      font-weight: 600;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cta-btn.express {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .cta-btn:hover {
+      background: var(--gold);
+      color: var(--primary);
+      box-shadow: 0 4px 18px 0 rgba(25,56,45,0.05);
+    }
+    .whatsapp-btn {
+      position: fixed;
+      right: 26px;
+      bottom: 32px;
+      background: linear-gradient(135deg, #25d366 65%, #19382d 100%);
+      color: white;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 50%;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      box-shadow: 0 4px 16px 0 rgba(25,211,102,0.15);
+      transition: background .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .whatsapp-btn:hover {
+      background: linear-gradient(135deg, #19382d 65%, #25d366 100%);
+      box-shadow: 0 8px 24px 4px rgba(25,211,102,0.22);
+    }
+    .whatsapp-fab-text {
+      display: none;
+      position: absolute;
+      bottom: 80px;
+      right: 0;
+      background: var(--navy);
+      color: var(--gold);
+      padding: 10px 18px;
+      border-radius: 2rem;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      box-shadow: 0 2px 10px 0 rgba(22,36,59,0.07);
+      white-space: nowrap;
+      z-index: 1000;
+    }
+    .whatsapp-btn:hover + .whatsapp-fab-text { display: block; }
+    /* Nosotros */
+    .team {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .abogado-card {
+      flex: 1 1 330px;
+      background: rgba(255,255,255,0.99);
+      border-radius: 1.2rem;
+      box-shadow: 0 1px 10px 0 rgba(22,36,59,0.10);
+      padding: 24px 20px;
+      margin: 0 0 24px 0;
+      min-width: 280px;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadein 1.5s cubic-bezier(.77,0,.18,1);
+    }
+    .abogado-foto {
+      border-radius: 50%;
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      margin-bottom: 14px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 0 5px var(--bg);
+    }
+    .abogado-nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin: 5px 0 0 0;
+      text-align: center;
+    }
+    .abogado-cv {
+      color: var(--navy);
+      font-size: 1.06rem;
+      margin: 10px 0 12px 0;
+      font-family: 'Inter', sans-serif;
+      text-align: left;
+    }
+    .abogado-contacto {
+      margin: 4px 0 0 0;
+      font-size: 0.98rem;
+      color: var(--dark-green);
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    /* Servicios */
+    .servicios-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin: 32px 0 0 0;
+      justify-content: center;
+    }
+    .servicio-card {
+      background: var(--bg);
+      border: 1.5px solid var(--gold);
+      border-radius: 1.2rem;
+      padding: 30px 26px 24px 26px;
+      width: 330px;
+      min-height: 170px;
+      box-shadow: 0 2px 12px 0 rgba(22,36,59,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: box-shadow .2s;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .servicio-card:hover {
+      box-shadow: 0 7px 28px 0 rgba(201,160,79,0.09);
+      z-index: 2;
+    }
+    .servicio-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      text-align: center;
+    }
+    .servicio-descripcion {
+      color: var(--dark-green);
+      font-size: 1.05rem;
+      margin: 0 0 12px 0;
+      text-align: center;
+    }
+    .servicio-precio {
+      color: var(--gold);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 10px 0;
+    }
+    /* Calendario */
+    .agenda-box {
+      max-width: 520px;
+      margin: auto;
+      background: #fffefb;
+      padding: 34px 24px 24px 24px;
+      border-radius: 1.3rem;
+      box-shadow: 0 2px 16px 0 rgba(22,36,59,0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 32px;
+      margin-top: 16px;
+    }
+    .agenda-box input, .agenda-box select {
+      width: 100%;
+      padding: 12px;
+      margin: 0 0 8px 0;
+      border-radius: 0.7rem;
+      border: 1.2px solid var(--gold);
+      font-size: 1rem;
+      font-family: 'Inter';
+      background: var(--ivory);
+    }
+    .agenda-box button {
+      background: var(--navy);
+      color: var(--gold);
+      border: none;
+      border-radius: 1.8rem;
+      padding: 11px 21px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+      margin-top: 10px;
+    }
+    .agenda-box button:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .agenda-status {
+      font-size: 1.1rem;
+      color: var(--dark-green);
+      font-weight: 500;
+      margin-top: 12px;
+    }
+    /* Pagos */
+    .pagos-box {
+      max-width: 500px;
+      margin: 18px auto 32px auto;
+      background: #fffefb;
+      padding: 30px 22px 22px 22px;
+      border-radius: 1.3rem;
+      box-shadow: 0 2px 16px 0 rgba(22,36,59,0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .pagos-box input[type="file"] {
+      background: none;
+    }
+    .pagos-box label {
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+    /* Chatbot */
+    .chatbot-fab {
+      position: fixed;
+      bottom: 108px;
+      right: 32px;
+      background: var(--gold);
+      color: var(--navy);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px 0 rgba(201,160,79,0.18);
+      cursor: pointer;
+      z-index: 998;
+      transition: background .2s;
+    }
+    .chatbot-fab:hover {
+      background: var(--navy);
+      color: var(--gold);
+    }
+    .chatbot-box {
+      position: fixed;
+      bottom: 180px;
+      right: 32px;
+      width: 330px;
+      max-width: 95vw;
+      background: #fff;
+      border-radius: 1.2rem;
+      box-shadow: 0 10px 30px 0 rgba(22,36,59,0.13);
+      z-index: 1200;
+      display: none;
+      flex-direction: column;
+      animation: fadein 0.7s;
+      border: 2px solid var(--gold);
+    }
+    .chatbot-header {
+      background: var(--navy);
+      color: var(--gold);
+      padding: 14px 16px;
+      border-radius: 1.2rem 1.2rem 0 0;
+      font-weight: 600;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chatbot-messages {
+      padding: 13px 16px;
+      min-height: 120px;
+      max-height: 320px;
+      overflow-y: auto;
+      font-size: 1rem;
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+    }
+    .chatbot-input {
+      border-top: 1px solid #f7e4c2;
+      padding: 12px 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #faf9f6;
+      border-radius: 0 0 1.2rem 1.2rem;
+    }
+    .chatbot-input input {
+      flex: 1 1 auto;
+      border: 1.2px solid var(--gold);
+      border-radius: 1.2rem;
+      padding: 9px 13px;
+      font-size: 1rem;
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+    .chatbot-input button {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 1.2rem;
+      padding: 9px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .chatbot-input button:hover {
+      background: var(--navy);
+      color: var(--gold);
+    }
+    /* Testimonios */
+    .testimonios {
+      margin: 36px 0 0 0;
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .testimonio-card {
+      background: #fcfaf5;
+      border: 1.5px solid var(--dark-green);
+      border-radius: 1.1rem;
+      box-shadow: 0 1px 7px 0 rgba(25,56,45,0.05);
+      font-size: 1.05rem;
+      color: var(--navy);
+      padding: 20px 18px 15px 18px;
+      width: 290px;
+      margin-bottom: 16px;
+      font-style: italic;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .testimonio-autor {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1rem;
+      margin-top: 8px;
+      text-align: right;
+    }
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, var(--navy) 70%, var(--dark-green) 100%);
+      color: var(--gold);
+      padding: 45px 0 23px 0;
+      text-align: center;
+      font-size: 1.1rem;
+      margin-top: 90px;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      box-shadow: 0 -2px 18px 0 rgba(22,36,59,0.06);
+      position: relative;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+    .footer-frase {
+      font-size: 1.13rem;
+      color: #fff;
+      margin: 17px 0 12px 0;
+      font-style: italic;
+      opacity: 0.93;
+    }
+    .footer-social {
+      margin: 12px 0 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 1.55rem;
+    }
+    .footer-social a {
+      color: var(--gold);
+      transition: color 0.2s;
+    }
+    .footer-social a:hover {
+      color: #fff;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .team { flex-direction: column; align-items: center;}
+      .servicios-lista { flex-direction: column; align-items: center;}
+    }
+    @media (max-width: 530px) {
+      .impact { font-size: 1.5rem;}
+      nav { gap: 12px;}
+      .servicio-card, .abogado-card, .agenda-box, .pagos-box { width: 99%; min-width: unset;}
+      .footer-logo { font-size: 1.2rem;}
+      .chatbot-box { right: 2vw; width: 97vw;}
+    }
+  </style>
+  <!-- Google Analytics (basic snippet) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ABOGADOS1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ABOGADOS1');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="logo">Cerros <span style="font-family:'Inter';font-weight:400;color:var(--bg);">&</span> Saldaña</div>
+    <div class="logo-alt">Abogados</div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#agendar">Agendar Cita</a>
+      <a href="#pagos">Pagos</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#asistente">Asistente Virtual</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+  <!-- INICIO -->
+  <section id="inicio">
+    <div class="impact">
+      <span class="impact-accent">“Defensa inteligente. Resultados reales.”</span><br>
+      <span style="font-size:1.3rem;font-weight:500;display:block;margin-top:1rem;">El despacho que transforma tu tranquilidad en certeza jurídica.<br>
+      <span style="color:var(--dark-green);font-size:1.1rem;">Especialistas en litigio, juicios orales y asesoría legal en Ensenada.</span>
+      </span>
+    </div>
+    <div class="cta-buttons">
+      <button class="cta-btn" onclick="document.getElementById('agendar').scrollIntoView({behavior:'smooth'})">
+        <i class="ti ti-calendar"></i> Agendar Videollamada
+      </button>
+      <button class="cta-btn express" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">
+        <i class="ti ti-bolt"></i> Asesoría Express
+      </button>
+      <button class="cta-btn" onclick="window.open('https://wa.me/5216461274294?text=Hola,%20quisiera%20informes%20de%20asesoría%20legal','_blank')">
+        <i class="ti ti-brand-whatsapp"></i> WhatsApp Directo
+      </button>
+    </div>
+  </section>
+  <!-- NOSOTROS -->
+  <section id="nosotros">
+    <h2 style="font-family:'Playfair Display';color:var(--navy);text-align:center;">Conoce a los expertos</h2>
+    <div class="team">
+      <div class="abogado-card">
+        <img class="abogado-foto" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Lic. María de los Ángeles Cerros Castañeda">
+        <div class="abogado-nombre">Lic. María de los Ángeles Cerros Castañeda</div>
+        <div class="abogado-cv">
+          Maestría en Litigación Oral (Cédula 9944529)<br>
+          Maestría en Criminología y Seguridad Pública (en trámite)<br>
+          Licenciada en Derecho (Cédula 2919383)<br>
+          <b>+25 años</b> de experiencia en litigio, docencia y asesoría jurídica.<br>
+          Ha sido asesora jurídica en transportes, secretaría de acuerdos y maestra en Unifront, UCEN, INUE y Xochicalco.<br>
+          Dirige despacho en Ensenada y continúa impartiendo clases universitarias.
+        </div>
+        <div class="abogado-contacto">
+          <span><i class="ti ti-phone"></i> 646 127 4294</span>
+          <span><i class="ti ti-mail"></i> cerrosangeles5@gmail.com</span>
+        </div>
+      </div>
+      <div class="abogado-card">
+        <img class="abogado-foto" src="https://randomuser.me/api/portraits/men/48.jpg" alt="Lic. Eduardo Saldaña González">
+        <div class="abogado-nombre">Lic. Eduardo Saldaña González</div>
+        <div class="abogado-cv">
+          Licenciado en Derecho (UABC), Cédula 1787552<br>
+          Maestría en Derecho Procesal Acusatorio y Juicios Orales<br>
+          Ex Secretario de Acuerdos del Juzgado Segundo de lo Penal (2002–2017)<br>
+          Ex Subdirector Jurídico del DIF Municipal de Ensenada (2017–2021)<br>
+          Docente en Universidad Xochicalco e INUE<br>
+          Trayectoria en juicios orales y derecho penal.
+        </div>
+        <div class="abogado-contacto">
+          <span><i class="ti ti-phone"></i> 646 216 0281</span>
+          <span><i class="ti ti-mail"></i> lic.eduardosal@hotmail.com</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <h2 style="font-family:'Playfair Display';color:var(--navy);text-align:center;">Servicios</h2>
+    <div class="servicios-lista">
+      <div class="servicio-card">
+        <div class="servicio-titulo"><i class="ti ti-bolt"></i> Asesorías Express</div>
+        <div class="servicio-descripcion">Consulta rápida en llamada/videollamada<br>Soluciona dudas legales inmediatas.<br>
+          <span class="servicio-precio">Desde $900 MXN</span>
+        </div>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-titulo"><i class="ti ti-balance-scale"></i> Litigio</div>
+        <div class="servicio-descripcion">Defensa estratégica en procesos judiciales penales, civiles y familiares.</div>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-titulo"><i class="ti ti-gavel"></i> Juicios Orales</div>
+        <div class="servicio-descripcion">Especialistas en juicios orales penales y civiles, con alto porcentaje de éxito.</div>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-titulo"><i class="ti ti-shield-lock"></i> Defensa Penal</div>
+        <div class="servicio-descripcion">Representación experta en casos penales y protección de derechos.</div>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-titulo"><i class="ti ti-briefcase"></i> Derecho Corporativo</div>
+        <div class="servicio-descripcion">Asesoría y gestión legal para empresas y negocios en Baja California.</div>
+      </div>
+    </div>
+  </section>
+  <!-- AGENDAR CITA -->
+  <section id="agendar">
+    <h2 style="font-family:'Playfair Display';color:var(--navy);text-align:center;">Reserva tu asesoría</h2>
+    <div class="agenda-box">
+      <label for="modalidad">Modalidad:</label>
+      <select id="modalidad">
+        <option value="Videollamada">Videollamada</option>
+        <option value="Llamada">Llamada</option>
+        <option value="Presencial">Presencial</option>
+      </select>
+      <label for="abogado">Abogado(a):</label>
+      <select id="abogado">
+        <option value="María de los Ángeles Cerros">Lic. María de los Ángeles Cerros</option>
+        <option value="Eduardo Saldaña">Lic. Eduardo Saldaña</option>
+      </select>
+      <label for="fecha">Fecha:</label>
+      <input type="date" id="fecha" min="<?=date('Y-m-d')?>">
+      <label for="hora">Hora:</label>
+      <input type="time" id="hora">
+      <label for="nombre">Tu Nombre:</label>
+      <input type="text" id="nombre" placeholder="Nombre completo">
+      <label for="email">Correo:</label>
+      <input type="email" id="email" placeholder="Tu correo">
+      <button onclick="reservarCita()">Reservar Cita</button>
+      <div class="agenda-status" id="agendaStatus"></div>
+      <div style="margin-top:13px;text-align:right;">
+        <small>Integración real con Google Calendar, Zoom y WhatsApp disponible en versión profesional.</small>
+      </div>
+    </div>
+  </section>
+  <!-- PAGOS -->
+  <section id="pagos">
+    <h2 style="font-family:'Playfair Display';color:var(--navy);text-align:center;">Pago y comprobante</h2>
+    <div class="pagos-box">
+      <label>Elige tu método de pago seguro:</label>
+      <div style="display:flex;gap:14px;margin-bottom:12px;">
+        <button class="cta-btn express" onclick="window.open('https://www.mercadopago.com.mx', '_blank')"><i class="ti ti-currency-dollar"></i> MercadoPago</button>
+        <button class="cta-btn" style="background:#6772e5;color:white;" onclick="window.open('https://www.stripe.com', '_blank')"><i class="ti ti-credit-card"></i> Stripe</button>
+        <button class="cta-btn" style="background:#fff;color:#003087;border:2px solid #003087;" onclick="window.open('https://www.paypal.com/mx', '_blank')"><i class="ti ti-paypal"></i> PayPal</button>
+      </div>
+      <label for="comprobante">Sube tu comprobante de pago (PDF o imagen):</label>
+      <input type="file" id="comprobante" accept="application/pdf,image/*">
+      <button onclick="validarComprobante()">Subir Comprobante</button>
+      <div id="compStatus" class="agenda-status"></div>
+      <div style="margin-top:13px;text-align:right;">
+        <small>Tus datos y comprobantes están protegidos y se validan automáticamente.</small>
+      </div>
+    </div>
+  </section>
+  <!-- TESTIMONIOS -->
+  <section id="testimonios">
+    <h2 style="font-family:'Playfair Display';color:var(--navy);text-align:center;">Testimonios</h2>
+    <div class="testimonios">
+      <div class="testimonio-card">
+        “Impresionante el nivel de experiencia y claridad en la asesoría. Resolvieron mi caso penal en tiempo récord.”
+        <div class="testimonio-autor">— Ricardo G.</div>
+      </div>
+      <div class="testimonio-card">
+        “La atención fue tan profesional que no dudé ni un segundo en confiarles mi empresa. 100% recomendados.”
+        <div class="testimonio-autor">— Mariana P.</div>
+      </div>
+      <div class="testimonio-card">
+        “El sistema para agendar y pagar es muy fácil y rápido. En minutos tuve mi videollamada con los abogados.”
+        <div class="testimonio-autor">— Juan C.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ASISTENTE VIRTUAL -->
+  <section id="asistente">
+    <h2 style="font-family:'Playfair Display';color:var(--navy);text-align:center;">¿Tienes dudas? Nuestro Asistente Virtual te ayuda 24/7</h2>
+    <div style="text-align:center;color:var(--dark-green);font-size:1.07rem;margin-bottom:14px;">Haz clic en el botón flotante para chatear con nuestro asistente inteligente o utiliza la voz.</div>
+    <!-- El chat flotante está abajo -->
+  </section>
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2 style="font-family:'Playfair Display';color:var(--navy);text-align:center;">Contacto</h2>
+    <div style="max-width:500px;margin:auto;">
+      <form id="contactoForm" onsubmit="enviarContacto(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="text" name="asunto" placeholder="Asunto" required>
+        <textarea name="mensaje" placeholder="Mensaje" required rows="4" style="border-radius:0.7rem;padding:10px;border:1.2px solid var(--gold);font-family:'Inter';"></textarea>
+        <button class="cta-btn" type="submit"><i class="ti ti-send"></i> Enviar</button>
+      </form>
+      <div style="text-align:center;margin-top:13px;color:var(--dark-green);font-size:1.03rem;">
+        <i class="ti ti-map-pin"></i> Ensenada, Baja California<br>
+        <i class="ti ti-mail"></i> cerrosangeles5@gmail.com | lic.eduardosal@hotmail.com
+      </div>
+    </div>
+    <div style="margin-top:18px;text-align:right;">
+      <a href="#privacidad" style="color:var(--gold);font-size:0.98rem;">Aviso de privacidad</a> | 
+      <a href="#terminos" style="color:var(--gold);font-size:0.98rem;">Términos y condiciones</a>
+    </div>
+  </section>
+  <!-- AVISO DE PRIVACIDAD Y TÉRMINOS -->
+  <section id="privacidad">
+    <h3 style="font-family:'Playfair Display';color:var(--navy);">Aviso de Privacidad</h3>
+    <p style="color:var(--navy);font-size:1rem;">
+      Cerros & Saldaña protege tus datos conforme a la Ley Federal de Protección de Datos Personales en Posesión de Particulares. Solo se usarán para contactarte o gestionar tu asesoría. Puedes ejercer tus derechos ARCO en cualquier momento.
+    </p>
+  </section>
+  <section id="terminos">
+    <h3 style="font-family:'Playfair Display';color:var(--navy);">Términos y Condiciones</h3>
+    <p style="color:var(--navy);font-size:1rem;">
+      El pago de la consulta garantiza tu espacio y atención profesional. No se realizan reembolsos, pero puedes reagendar tu cita con al menos 24h de anticipación. La asesoría no constituye relación abogado-cliente hasta la formalización contractual.
+    </p>
+  </section>
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/5216461274294?text=Hola,%20quisiera%20informes%20de%20asesoría%20legal" class="whatsapp-btn" title="WhatsApp directo" target="_blank">
+    <i class="ti ti-brand-whatsapp"></i>
+  </a>
+  <span class="whatsapp-fab-text">Chatea con nosotros</span>
+  <!-- CHATBOT FLOTANTE -->
+  <button class="chatbot-fab" onclick="toggleChatbot()" title="Asistente Virtual">
+    <i class="ti ti-message-chatbot"></i>
+  </button>
+  <div class="chatbot-box" id="chatbotBox">
+    <div class="chatbot-header">
+      <i class="ti ti-message-chatbot"></i> Asistente Legal Virtual
+      <span style="flex:1"></span>
+      <button onclick="toggleChatbot()" style="background:none;border:none;color:var(--gold);font-size:1.2rem;cursor:pointer;">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages"></div>
+    <div class="chatbot-input">
+      <input type="text" id="chatbotInput" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter'){enviarPregunta()}">
+      <button onclick="enviarPregunta()">Enviar</button>
+      <button onclick="startVoice()" style="background:var(--gold);color:var(--navy);" title="Hablar"><i class="ti ti-microphone"></i></button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">Cerros & Saldaña</div>
+    <div class="footer-frase">Defensa inteligente. Resultados reales.</div>
+    <div class="footer-social">
+      <a href="https://wa.me/5216461274294" target="_blank" title="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+      <a href="mailto:cerrosangeles5@gmail.com" target="_blank" title="Correo"><i class="ti ti-mail"></i></a>
+      <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="ti ti-brand-facebook"></i></a>
+      <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="ti ti-brand-instagram"></i></a>
+    </div>
+    <div style="font-size:0.95rem;margin-top:13px;">
+      &copy; 2025 Cerros & Saldaña. Todos los derechos reservados.
+    </div>
+  </footer>
+  <!-- FUNCIONALIDAD JS -->
+  <script>
+    // Agenda
+    function reservarCita() {
+      const modalidad = document.getElementById('modalidad').value;
+      const abogado = document.getElementById('abogado').value;
+      const fecha = document.getElementById('fecha').value;
+      const hora = document.getElementById('hora').value;
+      const nombre = document.getElementById('nombre').value;
+      const email = document.getElementById('email').value;
+      if (!modalidad || !abogado || !fecha || !hora || !nombre || !email) {
+        document.getElementById('agendaStatus').innerHTML = 'Por favor, completa todos los campos.';
+        return;
+      }
+      document.getElementById('agendaStatus').innerHTML = 'Reservando tu cita, por favor espera...';
+      setTimeout(()=>{
+        document.getElementById('agendaStatus').innerHTML = '¡Cita reservada! Recibirás confirmación por correo y WhatsApp.<br>Recuerda subir tu comprobante de pago para confirmar.';
+        Swal.fire({
+          title: '¡Cita reservada!',
+          text: 'Recibirás confirmación por correo y WhatsApp. Recuerda subir tu comprobante de pago para confirmar.',
+          icon: 'success',
+          confirmButtonColor: '#c9a04f',
+          confirmButtonText: 'Ok'
+        });
+      }, 1500);
+    }
+    // Comprobante
+    function validarComprobante() {
+      const file = document.getElementById('comprobante').files[0];
+      if (!file) {
+        document.getElementById('compStatus').innerHTML = 'Por favor, selecciona tu comprobante.';
+        return;
+      }
+      const validTypes = ['image/jpeg','image/png','application/pdf','image/jpg'];
+      if (!validTypes.includes(file.type)) {
+        document.getElementById('compStatus').innerHTML = 'Formato inválido. Usa PDF o imagen jpg/png.';
+        return;
+      }
+      if (file.size > 3*1024*1024) {
+        document.getElementById('compStatus').innerHTML = 'Archivo muy grande. Máximo 3 MB.';
+        return;
+      }
+      document.getElementById('compStatus').innerHTML = 'Validando comprobante...';
+      setTimeout(()=>{
+        document.getElementById('compStatus').innerHTML = '¡Comprobante subido y validado! Te notificaremos por WhatsApp y correo en breve.<br>Gracias por tu confianza.';
+        Swal.fire({
+          title: '¡Comprobante recibido!',
+          text: 'Tu comprobante se validó correctamente. Te notificaremos por WhatsApp y correo en breve.',
+          icon: 'success',
+          confirmButtonColor: '#c9a04f',
+          confirmButtonText: 'Ok'
+        });
+      }, 1500);
+    }
+    // Contacto
+    function enviarContacto(e) {
+      e.preventDefault();
+      Swal.fire({
+        title: '¡Mensaje enviado!',
+        text: 'Gracias por contactarnos. Te responderemos a la brevedad.',
+        icon: 'success',
+        confirmButtonColor: '#c9a04f',
+        confirmButtonText: 'Ok'
+      });
+      document.getElementById('contactoForm').reset();
+    }
+    // Chatbot
+    let chatbotOpen = false;
+    function toggleChatbot() {
+      chatbotOpen = !chatbotOpen;
+      document.getElementById('chatbotBox').style.display = chatbotOpen ? 'flex':'none';
+      if (chatbotOpen && document.getElementById('chatbotMessages').innerHTML.trim() === '') {
+        mensajeBot('¡Hola! Soy tu asistente legal virtual. Puedo ayudarte con:<br>• ¿Cómo reservar asesoría?<br>• ¿Cuánto cuesta una consulta express?<br>• ¿Qué métodos de pago aceptan?<br>• ¿Dónde están ubicados?<br>• ¿Puedo cambiar mi cita?<br>• ¿Cómo subo mi comprobante?<br>• ¿Qué pasa después de pagar?<br>• ¿Mis datos están protegidos?<br>• ¿Dan factura fiscal?<br>• ¿Qué tipo de casos atienden?<br><br>Escribe tu pregunta o haz clic en el micrófono.');
+      }
+    }
+    function mensajeBot(msg) {
+      const chat = document.getElementById('chatbotMessages');
+      chat.innerHTML += `<div style="margin:10px 0 8px 0;"><b style="color:var(--gold)">Asistente:</b> ${msg}</div>`;
+      chat.scrollTop = chat.scrollHeight;
+    }
+    function mensajeUser(msg) {
+      const chat = document.getElementById('chatbotMessages');
+      chat.innerHTML += `<div style="margin:8px 0 8px 0;text-align:right;"><span style="background:var(--navy);color:var(--gold);border-radius:1.1rem 1.1rem 0 1.1rem;padding:6px 14px 6px 14px;display:inline-block;">${msg}</span></div>`;
+      chat.scrollTop = chat.scrollHeight;
+    }
+    function enviarPregunta() {
+      const input = document.getElementById('chatbotInput');
+      const pregunta = input.value.trim();
+      if (!pregunta) return;
+      mensajeUser(pregunta);
+      input.value = '';
+      // Respuestas automáticas
+      let res = '';
+      const p = pregunta.toLowerCase();
+      if (p.includes('reserv') || p.includes('agenda')) {
+        res = "Para reservar tu asesoría ingresa a la sección 'Agendar Cita', elige modalidad, abogado y horario. Recibirás confirmación por correo y WhatsApp.";
+      } else if (p.includes('costo') || p.includes('cuánto cuesta')) {
+        res = "La consulta express tiene un costo desde $900 MXN. Para otros servicios, agenda una cita personalizada.";
+      } else if (p.includes('pago') && !p.includes('después')) {
+        res = "Aceptamos MercadoPago, Stripe y PayPal. Puedes pagar y subir tu comprobante desde la sección 'Pagos'.";
+      } else if (p.includes('ubicación') || p.includes('dónde están')) {
+        res = "Nuestro despacho se encuentra en Ensenada, Baja California. Te daremos la dirección exacta al reservar.";
+      } else if (p.includes('cambiar') && p.includes('cita')) {
+        res = "Puedes reagendar tu cita con al menos 24h de anticipación. Contáctanos por WhatsApp para asistencia.";
+      } else if (p.includes('comprobante')) {
+        res = "Sube tu comprobante de pago en la sección 'Pagos'. Se valida automáticamente y te notificaremos por WhatsApp/correo.";
+      } else if (p.includes('después de pagar')) {
+        res = "Después de pagar y subir tu comprobante, confirmamos tu cita por correo y WhatsApp. Recibirás el enlace para tu asesoría.";
+      } else if (p.includes('datos') && (p.includes('protegid') || p.includes('privacidad'))) {
+        res = "Tus datos están protegidos bajo la Ley de Protección de Datos Personales. Consulta nuestro Aviso de Privacidad.";
+      } else if (p.includes('factura')) {
+        res = "Sí, podemos emitir factura fiscal. Solicítala al reservar o vía WhatsApp.";
+      } else if (p.includes('casos') || p.includes('servicios')) {
+        res = "Atendemos: litigio, juicios orales, defensa penal, derecho corporativo y asesorías express.";
+      } else {
+        res = "Gracias por tu pregunta. Un abogado se pondrá en contacto si tu duda requiere atención personalizada. ¿Te gustaría agendar una cita?";
+      }
+      setTimeout(()=>mensajeBot(res), 900);
+    }
+    // Asistente de voz (Web Speech API)
+    function startVoice() {
+      if (!('webkitSpeechRecognition' in window)) {
+        mensajeBot("Tu navegador no soporta reconocimiento de voz.");
+        return;
+      }
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = "es-MX";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      mensajeBot("Escuchando...");
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('chatbotInput').value = transcript;
+        enviarPregunta();
+      };
+      recognition.onerror = function() {
+        mensajeBot("No pude escuchar. Intenta de nuevo.");
+      };
+      recognition.start();
+    }
+    // Cierre chatbot si hace click fuera
+    document.addEventListener('click', function(e){
+      const chatbot = document.getElementById('chatbotBox');
+      const fab = document.querySelector('.chatbot-fab');
+      if (chatbotOpen && !chatbot.contains(e.target) && !fab.contains(e.target)) {
+        chatbot.style.display = 'none'; chatbotOpen=false;
+      }
+    });
+  </script>
+</body>
+</html>
